@@ -37,3 +37,13 @@ Exit codes: `0` ok, `1` simulated rate drifted past tolerance or EV gate, `2` in
 - Seeded weighted sampling with reproducible Monte Carlo verification.
 
 MIT licensed.
+
+## v0.2 — pity-timer analysis
+
+The `pity` command models a hard guarantee: after N consecutive misses the next roll
+is certain. It reports the base rate, the maximum rolls to the target, and the expected
+rolls to obtain it (backed by `lootlab.pity`):
+
+```bash
+lootlab pity table.json --target legend --pity-after 50
+```

@@ -8,7 +8,7 @@ from typing import Optional
 
 from .core import LootEntry, probability, expected_value, simulate, render_report
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 def _load(path):
@@ -35,6 +35,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--seed", type=int, default=0)
     s.add_argument("--tolerance", type=float, default=0.02,
                    help="exit 1 if simulated rate differs from exact by more than this")
+
+    py = sub.add_parser("pity", help="hard-pity analysis for a target item (v0.2)")
+    py.add_argument("table")
+    py.add_argument("--target", required=True)
+    py.add_argument("--pity-after", type=int, required=True)
     return parser
 
 
@@ -51,6 +56,11 @@ def main(argv: Optional[list] = None) -> int:
                 print(json.dumps(out, indent=2))
             else:
                 print(render_report(entries, values))
+            return 0
+        if args.command == "pity":
+            from .pity import pity_rate
+            metrics = pity_rate(entries, args.target, args.pity_after)
+            print(json.dumps(metrics, indent=2))
             return 0
         if args.command == "simulate":
             counts = simulate(entries, args.rolls, args.seed)
